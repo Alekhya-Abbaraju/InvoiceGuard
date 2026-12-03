@@ -62,10 +62,34 @@ public class InvoiceController {
                     MessageDigest.getInstance("SHA-256")
                             .digest(file.getBytes())
             );
-            if (invoiceService.findByFileHash(fileHash).isPresent()) {
-                return ResponseEntity.badRequest()
-                        .body(Map.of("error",
-                                "This invoice file has already been uploaded"));
+            var existingInvoice = invoiceService.findByFileHash(fileHash);
+
+            if (existingInvoice.isPresent()) {
+                var existing = existingInvoice.get();
+
+                try {
+                    storageService.getFilePath(existing.getStoredPath());
+
+                    return ResponseEntity.badRequest()
+                            .body(Map.of("error",
+                                    "This invoice file has already been uploaded"));
+
+                } catch (IOException missingFile) {
+
+                    String restoredFilename = storageService.store(file);
+
+                    existing.setStoredPath(restoredFilename);
+                    invoiceService.saveInvoice(existing);
+
+                    return ResponseEntity.ok(Map.of(
+                            "message", "Previously uploaded invoice restored successfully",
+                            "invoiceId", existing.getId(),
+                            "filename", file.getOriginalFilename(),
+                            "storedFilename", restoredFilename,
+                            "status", existing.getStatus(),
+                            "decision", existing.getDecision()
+                    ));
+                }
             }
             String storedFileName = storageService.store(file);
             var invoice = invoiceService.createUploadedInvoice(
