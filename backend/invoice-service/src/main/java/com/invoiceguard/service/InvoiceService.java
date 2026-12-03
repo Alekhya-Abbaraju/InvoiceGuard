@@ -94,6 +94,7 @@ public class InvoiceService {
         return invoiceRepository.save(invoice);
     }
 
+    @Transactional
     public JsonNode extractInvoice(Long invoiceId) throws IOException {
         Invoice invoice = invoiceRepository.findById(invoiceId)
                 .orElseThrow(() ->
