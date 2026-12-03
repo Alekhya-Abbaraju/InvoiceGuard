@@ -1,0 +1,21 @@
+package com.invoiceguard.controller;
+
+import com.invoiceguard.dto.HealthResponse;
+import java.time.Instant;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api")
+public class HealthController {
+
+    @GetMapping("/health")
+    public HealthResponse health() {
+        return new HealthResponse(
+                "UP",
+                "InvoiceGuard Backend",
+                Instant.now()
+        );
+    }
+}

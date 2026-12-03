@@ -1,0 +1,27 @@
+# Backend
+backend/target/
+backend/data/
+*.class
+*.log
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/*.tsbuildinfo
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+# Local backups
+backend-src-backup/
+backend-pom-backup.xml
+**/target/
